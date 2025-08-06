@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .class1 {
+            background-color: greenyellow;
+        }
+        .class2 {
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <div id="vueapp">
+        <img :src="picture" :style="style" @mouseout="likes--">
+        <h2 :class="{ class2: likes  > 0 }">likes: {{ likes }}</h2>
+        <h2>{{ likes > 0 ? "Good Car" : "Bad Car" }}</h2>
+        <button @click="likes++">Like</button>
+        <h2 @mouseover="updateLikes" class="class1">On mouseover event</h2>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        const MethodApp = {
+            data() {
+                return {
+                    message: 'Hello world!',
+                    likes: 0,
+                    toggle: false,
+                    link:'https://vuejs.org/',
+                    picture:'./img/pors.jpeg',
+                    style:"width:300px;border-radius:10px",
+                    languages:['C','Python','Java','JavaScript','Ruby'],
+                    colors:{Red:'#ff0000',Green:'00ff00',Blue:'#0000ff'},
+                    products:[
+                        {
+                            id:1,
+                            product:'shirt',
+                            quantity:20
+                        },
+                        {
+                            id:2,
+                            product:'phone',
+                            quantity:50
+                        },
+                        {
+                            id:3,
+                            product:'book',
+                            quantity:30
+                        }
+                    ]
+                }
+            },
+            methods: {
+                greeting() {
+                    return 'Hello ' + this.message;
+                },
+                updateLikes() {
+                    return this.likes += 2
+                }
+            }
+        };
+
+        const vm = Vue.createApp(MethodApp).mount('#vueapp')
+    </script>
+</body>
+</html>
